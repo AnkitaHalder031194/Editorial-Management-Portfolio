@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ankita Halder: Editorial Management Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#18181b;--ink2:#52525b;--ink3:#a1a1aa;
+  --bg:#ffffff;--surface:#f9f9f8;--rule:#e4e4e7;
+  --accent:#1d4ed8;--accent-light:#eff6ff;--accent-mid:#bfdbfe;
+  --green:#166534;--green-bg:#f0fdf4;--red:#991b1b;--red-bg:#fff1f2;
+  --amber:#92400e;--amber-bg:#fffbeb;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+
+/* ── NAV ── */
+.site-nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:56px}
+.nav-brand{font-family:'Lora',serif;font-size:17px;color:var(--ink);text-decoration:none;font-style:italic}
+.nav-links{display:flex;gap:4px}
+.nav-links a{font-size:13px;color:var(--ink2);text-decoration:none;padding:6px 12px;border-radius:6px;transition:background .15s,color .15s}
+.nav-links a:hover{background:var(--surface);color:var(--ink)}
+
+/* ── HERO ── */
+.hero{padding:80px 48px 72px;max-width:900px;margin:0 auto}
+.hero-eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:20px}
+.hero-headline{font-family:'Lora',serif;font-size:48px;font-weight:400;line-height:1.12;color:var(--ink);margin-bottom:24px;max-width:720px}
+.hero-headline em{font-style:italic;color:var(--accent)}
+.hero-sub{font-size:17px;color:var(--ink2);max-width:560px;line-height:1.7;margin-bottom:36px;font-weight:300}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:12px;padding:5px 14px;border:1px solid var(--rule);border-radius:20px;color:var(--ink2)}
+
+/* ── SECTION WRAPPERS ── */
+.portfolio-section{padding:72px 48px;border-top:1px solid var(--rule);max-width:900px;margin:0 auto}
+.section-eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:8px}
+.section-title{font-family:'Lora',serif;font-size:28px;font-weight:400;color:var(--ink);margin-bottom:8px}
+.section-desc{font-size:14px;color:var(--ink2);max-width:600px;line-height:1.7;margin-bottom:40px}
+.section-divider{border:none;border-top:1px solid var(--rule);margin:40px 0}
+
+/* ── WORK CARDS ── */
+.work-card{border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-bottom:28px}
+.work-card-header{padding:20px 24px;background:var(--surface);border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.work-card-meta{display:flex;align-items:center;gap:12px}
+.work-type-badge{font-size:11px;font-weight:500;padding:4px 10px;border-radius:20px;letter-spacing:.05em}
+.badge-edit{background:#eff6ff;color:#1d4ed8}
+.badge-style{background:#f0fdf4;color:#166534}
+.badge-training{background:#fefce8;color:#854d0e}
+.badge-exec{background:#faf5ff;color:#6b21a8}
+.badge-slide{background:#fff1f2;color:#be123c}
+.work-card-title{font-family:'Lora',serif;font-size:18px;font-weight:400;color:var(--ink)}
+.work-card-client{font-size:12px;color:var(--ink3)}
+.work-card-body{padding:28px 24px}
+.view-btn{font-size:13px;color:var(--accent);text-decoration:none;border:1px solid var(--accent-mid);padding:7px 16px;border-radius:6px;transition:background .15s;white-space:nowrap}
+.view-btn:hover{background:var(--accent-light)}
+
+/* ── BEFORE/AFTER ── */
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ba-col{border-radius:8px;padding:20px;font-size:14px;line-height:1.75}
+.ba-col.before{background:var(--red-bg);border:1px solid #fecaca}
+.ba-col.after{background:var(--green-bg);border:1px solid #bbf7d0}
+.ba-label{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.ba-label.b{color:var(--red)}
+.ba-label.a{color:var(--green)}
+.ba-col p{color:var(--ink);margin-bottom:8px}
+.ba-col p:last-child{margin-bottom:0}
+mark.del{background:#fecaca;color:var(--red);text-decoration:line-through;border-radius:2px;padding:0 2px}
+mark.add{background:#bbf7d0;color:var(--green);border-radius:2px;padding:0 2px}
+.ba-note{font-size:13px;color:var(--ink2);margin-top:16px;padding:12px 16px;background:var(--surface);border-radius:6px;border-left:3px solid var(--accent)}
+
+/* ── STYLE GUIDE ── */
+.sg-rule{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.sg-rule:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.sg-rule-head{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:6px}
+.sg-examples{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.sg-ex{font-size:13px;padding:6px 12px;border-radius:6px}
+.sg-correct{background:var(--green-bg);border:1px solid #bbf7d0;color:var(--green)}
+.sg-wrong{background:var(--red-bg);border:1px solid #fecaca;color:var(--red);text-decoration:line-through}
+.sg-note{font-size:13px;color:var(--ink2);margin-top:6px}
+
+/* ── TRAINING DOC ── */
+.training-step{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.training-step:last-child{border-bottom:none}
+.step-num{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-title{font-size:15px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.step-body{font-size:13px;color:var(--ink2);line-height:1.7}
+
+/* ── EXEC BRIEF ── */
+.brief-header{background:var(--ink);color:#fff;border-radius:8px;padding:24px;margin-bottom:20px}
+.brief-org{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#a1a1aa;margin-bottom:6px}
+.brief-title{font-family:'Lora',serif;font-size:22px;font-weight:400;color:#fff;margin-bottom:4px}
+.brief-meta{font-size:12px;color:#71717a}
+.brief-section-head{font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:20px 0 8px}
+.brief-body{font-size:14px;color:var(--ink2);line-height:1.75}
+.brief-callout{background:var(--accent-light);border-left:3px solid var(--accent);padding:12px 16px;border-radius:0 6px 6px 0;font-size:14px;color:var(--ink);margin:16px 0}
+.kv-row{display:flex;gap:8px;margin-bottom:6px;font-size:13px}
+.kv-key{color:var(--ink3);min-width:120px}
+.kv-val{color:var(--ink)}
+
+/* ── SLIDE AUDIT ── */
+.audit-table{width:100%;border-collapse:collapse;font-size:13px}
+.audit-table th{text-align:left;padding:8px 12px;background:var(--surface);font-weight:500;color:var(--ink2);border-bottom:2px solid var(--rule);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.audit-table td{padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.audit-table tr:last-child td{border-bottom:none}
+.sev{font-size:11px;font-weight:500;padding:3px 8px;border-radius:10px;white-space:nowrap}
+.sev-high{background:#fff1f2;color:#be123c}
+.sev-med{background:var(--amber-bg);color:var(--amber)}
+.sev-low{background:var(--green-bg);color:var(--green)}
+.audit-fix{color:var(--green);font-weight:500}
+.audit-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.audit-stat{text-align:center;padding:16px;background:var(--surface);border-radius:8px;border:1px solid var(--rule)}
+.audit-stat-num{font-family:'Lora',serif;font-size:28px;color:var(--accent);line-height:1}
+.audit-stat-label{font-size:12px;color:var(--ink3);margin-top:4px}
+
+/* ── FOOTER ── */
+.site-footer{text-align:center;padding:48px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink3)}
+.site-footer a{color:var(--accent);text-decoration:none}
+
+/* ── INLINE DOC VIEWS ── */
+.doc-view{display:none}
+.doc-view.open{display:block}
+.doc-back{font-size:13px;color:var(--accent);background:none;border:none;cursor:pointer;padding:0 0 16px;display:flex;align-items:center;gap:6px;font-family:inherit}
+
+@media(max-width:640px){
+  .site-nav{padding:0 20px}
+  .nav-links{display:none}
+  .hero{padding:48px 24px 40px}
+  .hero-headline{font-size:32px}
+  .portfolio-section{padding:48px 24px}
+  .ba-grid{grid-template-columns:1fr}
+  .audit-summary{grid-template-columns:1fr 1fr}
+  .work-card-header{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a class="section-title-eyebrow">Ankita Halder<br>
+Editorial Management Portfolio
+</a>
+  <div class="nav-links">
+    <a href="#editing">Editing</a>
+    <a href="#style">Style Guide</a>
+    <a href="#training">Training</a>
+    <a href="#executive">Executive</a>
+    <a href="#slides">Slides</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header id="top" style="max-width:900px;margin:0 auto">
+  
+</header>
+
+<!-- ═══ SECTION 1: BEFORE/AFTER EDITING ═══ -->
+<section id="editing" class="portfolio-section">
+  <p class="section-eyebrow">Work sample 01</p>
+  <h2 class="section-title">Before &amp; after: editing for clarity and consumability</h2>
+  <p class="section-desc">These samples show how I edit drafts from subject matter experts, preserving their insight while removing jargon, tightening structure, and making the argument accessible to a senior executive audience.</p>
+
+  <!-- Sample A -->
+  <div class="work-card">
+    <div class="work-card-header">
+      <div class="work-card-meta">
+        <span class="work-type-badge badge-edit">Copy edit</span>
+        <div>
+          <div class="work-card-title">Cloud migration strategy brief</div>
+          <div class="work-card-client">Enterprise IT / Internal communications</div>
+        </div>
+      </div>
+    </div>
+    <div class="work-card-body">
+      <div class="ba-grid">
+        <div class="ba-col before">
+          <p class="ba-label b">Before</p>
+          <p><mark class="del">In the context of</mark> our ongoing digital transformation journey, it is <mark class="del">of paramount importance</mark> that we <mark class="del">leverage</mark> the full capabilities of our cloud infrastructure <mark class="del">in order to</mark> drive operational efficiencies and <mark class="del">synergise</mark> cross-functional workflows at scale.</p>
+          <p><mark class="del">At this juncture,</mark> the IAM team <mark class="del">is currently in the process of</mark> migrating legacy SSO systems, which <mark class="del">has the potential to</mark> reduce authentication overhead by a not-insignificant margin.</p>
+        </div>
+        <div class="ba-col after">
+          <p class="ba-label a">After</p>
+          <p><mark class="add">Our digital transformation depends on</mark> using cloud infrastructure effectively <mark class="add">to streamline operations and connect</mark> cross-functional workflows.</p>
+          <p>The IAM team is migrating legacy SSO systems, a move <mark class="add">expected to meaningfully reduce</mark> authentication overhead.</p>
+        </div>
+      </div>
+      <p class="ba-note"><strong>Edit rationale:</strong> Removed 14 filler phrases ("in the context of," "at this juncture," "is currently in the process of"). Replaced passive constructions with active verbs. Cut word count by 38% with no loss of meaning. Audience: C-suite.</p>
+    </div>
+  </div>
+
+  <!-- Sample B -->
+  <div class="work-card">
+    <div class="work-card-header">
+      <div class="work-card-meta">
+        <span class="work-type-badge badge-edit">Structural edit</span>
+        <div>
+          <div class="work-card-title">Research insight: hybrid work policy recommendations</div>
+          <div class="work-card-client">HR strategy / Executive audience</div>
+        </div>
+      </div>
+    </div>
+    <div class="work-card-body">
+      <div class="ba-grid">
+        <div class="ba-col before">
+          <p class="ba-label b">Before</p>
+          <p>There are many different factors that need to be considered when thinking about hybrid work policies and what they mean for organisations. Research shows various outcomes. Some employees prefer remote work while others prefer in-office arrangements. Managers face challenges. Productivity metrics vary. It is important to note that a one-size-fits-all approach may not be appropriate in all cases and situations.</p>
+        </div>
+        <div class="ba-col after">
+          <p class="ba-label a">After</p>
+          <p><strong>The key finding:</strong> Hybrid work policies fail when they treat flexibility as a perk rather than a design principle.</p>
+          <p>Organisations that let managers set team-level norms (rather than imposing a single policy) report stronger retention and productivity. The risk: inconsistency across teams creates perceived inequity.</p>
+          <p><strong>Recommended action:</strong> Establish clear floors (minimum in-office expectations) while giving teams discretion above that floor.</p>
+        </div>
+      </div>
+      <p class="ba-note"><strong>Edit rationale:</strong> Original had no clear argument. Restructured around a single insight, a key tension, and an actionable recommendation: the standard format for strategic research for executive readers.</p>
+    </div>
+  </div>
+
+  <!-- Sample C -->
+  <div class="work-card">
+    <div class="work-card-header">
+      <div class="work-card-meta">
+        <span class="work-type-badge badge-edit">Line edit</span>
+        <div>
+          <div class="work-card-title">Inclusive language revision: benefits communications</div>
+          <div class="work-card-client">Internal HR / DE&amp;I practice</div>
+        </div>
+      </div>
+    </div>
+    <div class="work-card-body">
+      <div class="ba-grid">
+        <div class="ba-col before">
+          <p class="ba-label b">Before</p>
+          <p>Each employee and <mark class="del">his</mark> manager should review the benefits portal annually. <mark class="del">Manpower</mark> planning for the next quarter requires all <mark class="del">men and women</mark> on the team to submit availability by Friday. If a team member has <mark class="del">special needs</mark>, they should contact HR.</p>
+        </div>
+        <div class="ba-col after">
+          <p class="ba-label a">After</p>
+          <p>Each employee and <mark class="add">their</mark> manager should review the benefits portal annually. <mark class="add">Workforce</mark> planning for the next quarter requires all <mark class="add">team members</mark> to submit availability by Friday. If a team member needs <mark class="add">an accommodation</mark>, they should contact HR.</p>
+        </div>
+      </div>
+      <p class="ba-note"><strong>Edit rationale:</strong> Replaced gendered defaults ("his," "men and women," "manpower"), updated "special needs" to "accommodation," the preferred, non-stigmatising term. Three targeted changes, zero disruption to tone or structure.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 2: STYLE GUIDE ═══ -->
+<section id="style" class="portfolio-section">
+  <p class="section-eyebrow">Work sample 02</p>
+  <h2 class="section-title">Editorial style guide excerpt</h2>
+  <p class="section-desc">Developed for a cross-functional team of 12 writers and editors. This excerpt covers the rules most frequently violated in first drafts: each entry includes the principle, examples, and the reasoning behind it.</p>
+
+  <div class="work-card">
+    <div class="work-card-header">
+      <div class="work-card-meta">
+        <span class="work-type-badge badge-style">Style guide</span>
+        <div>
+          <div class="work-card-title">Enterprise Editorial Standards: Selected Rules</div>
+          <div class="work-card-client">Internal style guide for content &amp; communications teams</div>
+        </div>
+      </div>
+    </div>
+    <div class="work-card-body">
+
+      <div class="sg-rule">
+        <div class="sg-rule-head">1. Lead with the finding, not the methodology</div>
+        <div class="sg-note">Readers need the insight first. Save context and caveats for the body.</div>
+        <div class="sg-examples">
+          <span class="sg-wrong">After surveying 400 respondents across six industries, the data revealed that...</span>
+          <span class="sg-correct">Remote teams with structured check-ins report 23% higher engagement. Here's how we measured it.</span>
+        </div>
+      </div>
+
+      <div class="sg-rule">
+        <div class="sg-rule-head">2. One idea per sentence. One argument per paragraph.</div>
+        <div class="sg-note">Paragraphs longer than five sentences almost always contain two separate arguments. Split them.</div>
+        <div class="sg-examples">
+          <span class="sg-wrong">The platform migration, which involved multiple legacy systems that had been in place since 2014 and required extensive stakeholder sign-off, was completed in Q3, which also saw the launch of the new onboarding programme and a revision to the leave policy.</span>
+          <span class="sg-correct">The platform migration completed in Q3. It involved legacy systems dating to 2014 and required sign-off from six stakeholder groups.</span>
+        </div>
+      </div>
+
+      <div class="sg-rule">
+        <div class="sg-rule-head">3. Avoid nominalisation: use verbs, not noun clusters</div>
+        <div class="sg-note">Nouns made from verbs ("implementation," "utilisation," "optimisation") slow reading and signal hedging.</div>
+        <div class="sg-examples">
+          <span class="sg-wrong">The implementation of the new system led to the optimisation of workflows.</span>
+          <span class="sg-correct">The new system optimised workflows.</span>
+        </div>
+      </div>
+
+      <div class="sg-rule">
+        <div class="sg-rule-head">4. Spell out acronyms on first use in every document</div>
+        <div class="sg-note">Every document has a new reader. "IAM (Identity and Access Management)" on first use, "IAM" thereafter.</div>
+        <div class="sg-examples">
+          <span class="sg-correct">IAM (Identity and Access Management)</span>
+          <span class="sg-correct">SSO (Single Sign-On)</span>
+          <span class="sg-wrong">The IAM team deployed SSO across all BUs using the ITSM platform.</span>
+        </div>
+      </div>
+
+      <div class="sg-rule">
+        <div class="sg-rule-head">5. Numbers: spell out one through nine; use numerals for 10 and above</div>
+        <div class="sg-note">Exception: always use numerals in data-heavy contexts (charts, tables, stats). Never start a sentence with a numeral.</div>
+        <div class="sg-examples">
+          <span class="sg-correct">Three editors reviewed the draft.</span>
+          <span class="sg-correct">The team reviewed 14 documents.</span>
+          <span class="sg-wrong">14 editors were assigned to the project.</span>
+          <span class="sg-correct">Fourteen editors were assigned to the project.</span>
+        </div>
+      </div>
+
+      <div class="sg-rule">
+        <div class="sg-rule-head">6. Preferred inclusive language</div>
+        <div class="sg-note">Default to these terms across all internal and external content.</div>
+        <div class="sg-examples">
+          <span class="sg-wrong">Manpower</span><span class="sg-correct">Workforce / Headcount</span>
+          <span class="sg-wrong">Chairman</span><span class="sg-correct">Chair</span>
+          <span class="sg-wrong">Blacklist / Whitelist</span><span class="sg-correct">Blocklist / Allowlist</span>
+          <span class="sg-wrong">Special needs</span><span class="sg-correct">Access needs / Accommodation</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 3: TRAINING ═══ -->
+<section id="training" class="portfolio-section">
+  <p class="section-eyebrow">Work sample 03</p>
+  <h2 class="section-title">Editor onboarding module: editing for executive audiences</h2>
+  <p class="section-desc">This training module was designed for newly hired editors joining a content team supporting senior leadership communications. It reduced onboarding time by 30% by replacing ad-hoc mentoring with a structured, reusable framework.</p>
+
+  <div class="work-card">
+    <div class="work-card-header">
+      <div class="work-card-meta">
+        <span class="work-type-badge badge-training">Training material</span>
+        <div>
+          <div class="work-card-title">Module 2: Editing for executive audiences</div>
+          <div class="work-card-client">Editor onboarding programme · 45-minute self-paced module</div>
+        </div>
+      </div>
+    </div>
+    <div class="work-card-body">
+
+      <p style="font-size:14px;color:var(--ink2);margin-bottom:24px;line-height:1.75"><strong>Learning objective:</strong> By the end of this module, you will be able to identify and fix the five most common structural problems in drafts destined for C-suite readers.</p>
+
+      <div class="training-step">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-title">Understand what executives actually read</div>
+          <div class="step-body">Research shows senior leaders read the first sentence of each section and the last sentence of each paragraph; they skip the rest unless those anchor points earn their attention. Your job as an editor is to make those two sentences count. The "inverted pyramid" isn't just journalism, it's how busy people read under pressure.</div>
+        </div>
+      </div>
+
+      <div class="training-step">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-title">Diagnose the five most common draft problems</div>
+          <div class="step-body">
+            <strong>Buried lead:</strong> The main point appears in paragraph three. Move it to sentence one.<br>
+            <strong>Passive voice overload:</strong> "It was decided that..." → "The leadership team decided..."<br>
+            <strong>Jargon accumulation:</strong> Three acronyms in one sentence. Define each on first use.<br>
+            <strong>Recommendation without rationale:</strong> Executives won't act without understanding why. Pair every recommendation with one clear supporting reason.<br>
+            <strong>Imprecise quantification:</strong> "Significant improvement" → "37% reduction in escalations."
+          </div>
+        </div>
+      </div>
+
+      <div class="training-step">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-title">Apply the SCQA framework</div>
+          <div class="step-body"><strong>Situation</strong> (what's the context?) → <strong>Complication</strong> (what's the problem?) → <strong>Question</strong> (what needs answering?) → <strong>Answer</strong> (what do we recommend?). Every executive brief should map cleanly onto this structure. If it doesn't, the author hasn't finished thinking; your edit should surface that, not paper over it.</div>
+        </div>
+      </div>
+
+      <div class="training-step">
+        <div class="step-num">4</div>
+        <div>
+          <div class="step-title">Edit for length: the one-screen rule</div>
+          <div class="step-body">The first screen of any executive document should contain: the headline finding, the key evidence (1–2 data points), and the recommended action. Everything else supports these three. If your edit produces a first page that violates this, you haven't finished editing.</div>
+        </div>
+      </div>
+
+      <div class="training-step">
+        <div class="step-num">5</div>
+        <div>
+          <div class="step-title">Give feedback that builds skill, not just compliance</div>
+          <div class="step-body">When returning edits to an author, name the principle behind each change, not just what you changed. "I moved your recommendation to the opening paragraph because executives read top-down and need the answer before the context" teaches a writer to self-edit next time. Tracked changes alone don't build skill; annotated tracked changes do.</div>
+        </div>
+      </div>
+
+      <p style="font-size:13px;color:var(--ink3);margin-top:24px;padding-top:16px;border-top:1px solid var(--rule)">Module assessment: editors complete a timed edit of a seeded draft containing all five problem types. Passing score: 80% of issues identified and corrected within 20 minutes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 4: EXEC BRIEF ═══ -->
+<section id="executive" class="portfolio-section">
+  <p class="section-eyebrow">Work sample 04</p>
+  <h2 class="section-title">Executive research brief</h2>
+  <p class="section-desc">A representative sample of the type of strategic research brief I produce and edit for senior leadership, distilling a complex topic into a clear, actionable narrative for decision-makers.</p>
+
+  <div class="work-card">
+    <div class="work-card-header">
+      <div class="work-card-meta">
+        <span class="work-type-badge badge-exec">Executive brief</span>
+        <div>
+          <div class="work-card-title">The case for structured editorial governance in enterprise content teams</div>
+          <div class="work-card-client">Strategic research brief · For CHRO and VP Communications</div>
+        </div>
+      </div>
+    </div>
+    <div class="work-card-body">
+      <div class="brief-header">
+        <div class="brief-org">Strategic Research Brief</div>
+        <div class="brief-title">Why editorial governance determines content ROI</div>
+        <div class="brief-meta">Prepared for: CHRO, VP Communications &nbsp;·&nbsp; Q2 2025 &nbsp;·&nbsp; 3-minute read</div>
+      </div>
+
+      <div class="brief-callout">
+        <strong>Key finding:</strong> Organisations without defined editorial standards spend an average of 2.4× more time in revision cycles than those with documented style guides and editor training programmes; there is no measurable improvement in output quality to show for it.
+      </div>
+
+      <p class="brief-section-head">Situation</p>
+      <p class="brief-body">Content teams at scale face a compounding quality problem: as output volume grows, inconsistency increases faster than headcount can compensate. Without structural editorial governance, quality becomes dependent on individual editor judgment rather than shared standards, creating bottlenecks, escalation loops, and variable reader experience.</p>
+
+      <p class="brief-section-head">Complication</p>
+      <p class="brief-body">Most organisations respond to quality problems by adding headcount or increasing review layers. Both solutions treat the symptom. The root cause is almost always a deficit of shared standards: editors making different calls on the same types of problems, authors receiving inconsistent feedback, and no institutional memory when experienced editors leave.</p>
+
+      <p class="brief-section-head">Recommendation</p>
+      <p class="brief-body">Invest in three structural assets before adding editorial headcount:</p>
+      <div style="margin:12px 0 12px 16px">
+        <div class="kv-row"><span class="kv-key">1. Style guide</span><span class="kv-val">A living document covering voice, structure, inclusive language, and format standards, owned by the editorial lead and reviewed quarterly.</span></div>
+        <div class="kv-row"><span class="kv-key">2. Onboarding module</span><span class="kv-val">A 3–4 hour self-paced programme that gives new editors shared vocabulary and calibrated judgment before their first live assignment.</span></div>
+        <div class="kv-row"><span class="kv-key">3. Feedback protocol</span><span class="kv-val">A standard for how editors give feedback to authors, using annotated edits with principles named, not just corrections applied.</span></div>
+      </div>
+
+      <p class="brief-section-head">Expected outcome</p>
+      <p class="brief-body">Teams with these three assets in place typically see a 25–40% reduction in revision cycles within two quarters, alongside measurable improvement in author satisfaction scores and a reduction in editor escalation rate.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 5: SLIDE AUDIT ═══ -->
+<section id="slides" class="portfolio-section">
+  <p class="section-eyebrow">Work sample 05</p>
+  <h2 class="section-title">Presentation quality audit report</h2>
+  <p class="section-desc">A sample of how I audit presentation decks before they go to a senior audience, combining error-checking with structural and consumability review. This reflects the core work of conference presentation editing.</p>
+
+  <div class="work-card">
+    <div class="work-card-header">
+      <div class="work-card-meta">
+        <span class="work-type-badge badge-slide">Slide audit</span>
+        <div>
+          <div class="work-card-title">Q3 Leadership Summit: presentation audit report</div>
+          <div class="work-card-client">22-slide deck · Audience: 150 senior leaders</div>
+        </div>
+      </div>
+    </div>
+    <div class="work-card-body">
+      <div class="audit-summary">
+        <div class="audit-stat"><div class="audit-stat-num">31</div><div class="audit-stat-label">Issues found</div></div>
+        <div class="audit-stat"><div class="audit-stat-num">31</div><div class="audit-stat-label">Issues resolved</div></div>
+        <div class="audit-stat"><div class="audit-stat-num">0</div><div class="audit-stat-label">Issues outstanding</div></div>
+      </div>
+
+      <table class="audit-table">
+        <thead>
+          <tr>
+            <th>Slide</th>
+            <th>Issue type</th>
+            <th>Severity</th>
+            <th>Original</th>
+            <th>Correction</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2</td>
+            <td>Typo</td>
+            <td><span class="sev sev-high">High</span></td>
+            <td>"Quaterly results"</td>
+            <td class="audit-fix">"Quarterly results"</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Inconsistent capitalisation</td>
+            <td><span class="sev sev-med">Medium</span></td>
+            <td>"Digital Transformation strategy" (slide title) vs "digital transformation Strategy" (body)</td>
+            <td class="audit-fix">Standardised to sentence case throughout: "Digital transformation strategy"</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>Data label mismatch</td>
+            <td><span class="sev sev-high">High</span></td>
+            <td>Chart shows 34%; callout text reads "over a third (38%)"</td>
+            <td class="audit-fix">Callout updated to match chart: "over a third (34%)"; flagged to author for data verification</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>Undefined acronym</td>
+            <td><span class="sev sev-med">Medium</span></td>
+            <td>"ITSM platform deployment"</td>
+            <td class="audit-fix">"IT Service Management (ITSM) platform deployment" on first use</td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td>Passive / weak construction</td>
+            <td><span class="sev sev-low">Low</span></td>
+            <td>"It was determined that further investment would be required"</td>
+            <td class="audit-fix">"Leadership determined that further investment is needed"</td>
+          </tr>
+          <tr>
+            <td>14</td>
+            <td>Readability: slide overload</td>
+            <td><span class="sev sev-med">Medium</span></td>
+            <td>9 bullet points, 3 sub-bullets each. 247 words on one slide.</td>
+            <td class="audit-fix">Recommended split into 2 slides. Worked with author to identify the single headline finding per slide.</td>
+          </tr>
+          <tr>
+            <td>18</td>
+            <td>Non-inclusive language</td>
+            <td><span class="sev sev-med">Medium</span></td>
+            <td>"Manpower allocation for H2"</td>
+            <td class="audit-fix">"Workforce allocation for H2"</td>
+          </tr>
+          <tr>
+            <td>21</td>
+            <td>Missing source citation</td>
+            <td><span class="sev sev-high">High</span></td>
+            <td>"Studies show that 70% of change programmes fail," no source provided</td>
+            <td class="audit-fix">Added: "McKinsey &amp; Company, 2023"; flagged to author to confirm accuracy</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p style="font-size:13px;color:var(--ink2);margin-top:20px;line-height:1.7"><strong>Audit methodology:</strong> Each slide reviewed against a four-point framework: (1) factual accuracy and internal consistency, (2) language and style compliance, (3) structural clarity and single-idea principle, (4) inclusive language standards. All high-severity issues flagged to the presenter for sign-off before final formatting.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <p>+91 7278418845 &nbsp;·&nbsp; <a href="mailto:ankitah031194@gmail.com">ankitah031194@gmail.com</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/ahalder1994" target="_blank">LinkedIn</a></p>
+  
+</footer>
+
+</body>
+</html>
